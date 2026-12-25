@@ -1,40 +1,21 @@
-<br>
-<br>
-<br>
-
-<div class="home">
-    <div class="home-text">
-        <div>
-            <h2>Welcome to THE central location to buy and sell your mugs!</h2>
-            <h3>On our site, we connect you to other collectors like you to find those missing pieces in your collection with ease. Thanks for stopping by and take a look at the cups that are available below!</h3> 
-        </div>
+<div class="cupPage panel">
+    <div class="cupPhoto frame">
+        <img src="/images/{{cup.filename}}" alt="Photo of {{cup.name}}" width="700" height="700">
     </div>
     <div>
-        <img src="/images/home.jpg">
+        <h1 class="pageTitle">{{cup.name}}</h1>
+        <dl class="facts well">
+            <div><dt>Price</dt><dd>${{cup.price}}</dd></div>
+            <div><dt>Type</dt><dd class="capital">{{cup.type}}</dd></div>
+            <div><dt>Size</dt><dd>{{cup.size}} oz</dd></div>
+            {{#if cup.Launch}}<div><dt>Launched</dt><dd>{{format_date cup.Launch.launchDate}}</dd></div>{{/if}}
+            {{#if cup.seller}}<div><dt>Seller</dt><dd><a class="textLink" href="/users/{{cup.seller.id}}">{{cup.seller.username}}</a></dd></div>{{/if}}
+        </dl>
+        {{#if isMine}}
+        <form action="/api/cups/{{cup.id}}/remove" data-api data-confirm="Remove {{cup.name}}? This can't be undone.">
+            <p class="formMessage well" role="alert" hidden></p>
+            <button type="submit" class="btn">Remove this cup</button>
+        </form>
+        {{/if}}
     </div>
-</div>
-
-<div class="mug-container">
-        {{#each cups as |Cup|}}
-        <div>
-            <div class="mug">
-                <div class="mug-img">
-                <img src="/images/{{Cup.filename}}">
-                </div>
-                <div class="mug-info">
-                    <h3 class="header">{{Cup.name}}</h3>
-                    <p>{{Cup.launchDate}}</p>
-                    {{!-- saw there is no price created for cups on backend --}}
-                    <span class="price">{{Cup.size}}</span>
-                    
-                </div>
-            
-                <div class="mug-body">
-                    <a href="#" class="username"> {{Cup.username}} </a>
-                    <p class="mug-desc">{{Cup.type}}
-                    </p>
-                </div>
-            </div>
-        </div>
-    {{/each}}
 </div>

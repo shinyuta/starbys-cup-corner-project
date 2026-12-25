@@ -4,24 +4,26 @@ const { User } = require("../models");
 const userData = [
   {
     username: "Sal",
-    email: "sal@hotmail.com",
     password: 'sal@hotmail.com',
    
   },
   {
     username: "Lernantino",
-    email: "lernantino@gmail.com",
     password: 'password1234'
   },
   {
     username: "Amiko",
-    email: "amiko2k20@aol.com",
     password: 'password1234'
   },
 ];
 
 
 
-const seedUsers = () => User.bulkCreate(userData);
+// One at a time: create() hashes each password, and the order sets the ids UserCupData uses.
+const seedUsers = async () => {
+  for (const user of userData) {
+    await User.create(user);
+  }
+};
 
 module.exports = seedUsers;

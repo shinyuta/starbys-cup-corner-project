@@ -4,84 +4,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     {{!-- <link rel="stylesheet" href"../../hardcoded-html (temp)/loginstylesheet.css"> --}}
-    <!-- font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <!-- font -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- font -->
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Comment back in FIX overlapping issue-->
-   >
-    {{!-- <script src="/js/indexscript.js" defer></script> --}}
-    <link rel="stylesheet" type="text/css" href="/css/style.css">
-    <title>Starby's Cup Corner</title>
+    <meta name="description" content="A marketplace for Starbucks cup collectors.">
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+    <title>{{#if title}}{{title}} | {{/if}}Starby's Cup Corner</title>
+    <script>
+        // Set the colours before anything paints, so dark mode never flashes white.
+        (function () {
+            var root = document.documentElement.dataset;
+            var mode, skin;
+            try {
+                mode = localStorage.getItem('starby-mode');
+                skin = localStorage.getItem('starby-skin');
+            } catch (e) { /* storage blocked */ }
+            root.theme = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            root.skin = skin || 'forest';
+        })();
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
 </head>
 
 <body>
-
-    <header> 
-        <a href ="#"> <img type='image' src="/images/logo.png" class="logo"> </a>
-        <div class = "nav-group">
-            <ul class = "navigation"> 
-                <li> <a href = "/"> HOME </a></li>
-                <li> <a href = "/api/aboutRoute/about"> ABOUT </a></li>
-                <li> <a href = "/api/emailRoute/contact"> CONTACT </a></li>
-
-
+    <header class="siteHeader">
+        <nav class="siteNav" aria-label="Main">
+            <a class="siteLogo" href="/">
+                <span class="icon icon--cup" aria-hidden="true"></span>
+                <span>Starby's Cup Corner</span>
+            </a>
+            <button type="button" class="btn btn--icon menuButton" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+                <span class="icon icon--menu" aria-hidden="true"></span>
+            </button>
+            <ul id="navLinks" class="navLinks">
+                <li><a class="btn" href="/" {{#if (eq path "/")}}aria-current="page"{{/if}}>Cups</a></li>
+                <li><a class="btn" href="/about" {{#if (eq path "/about")}}aria-current="page"{{/if}}>About</a></li>
+                <li><a class="btn" href="/contact" {{#if (eq path "/contact")}}aria-current="page"{{/if}}>Contact</a></li>
                 {{#if logged_in}}
-                <li> <button id="logout"> LOGOUT </button></li>
-
-                {{ else }}
-                <li> <a href = "/api/signupRoute/signup"> SIGNUP </a></li>
-                <li> <a href = "/login"> LOGIN </a></li>
+                <li><a class="btn" href="/account" {{#if (eq path "/account")}}aria-current="page"{{/if}}>My cups</a></li>
+                <li>
+                    <form action="/api/users/logout" data-api>
+                        <button type="submit" class="btn">Log out</button>
+                    </form>
+                </li>
+                {{else}}
+                <li><a class="btn" href="/signup" {{#if (eq path "/signup")}}aria-current="page"{{/if}}>Sign up</a></li>
+                <li><a class="btn" href="/login" {{#if (eq path "/login")}}aria-current="page"{{/if}}>Log in</a></li>
                 {{/if}}
             </ul>
-            <div class = "search">
-                <span class ="icon"> 
-                    <ion-icon name="search-outline" class = "searchBtn"></ion-icon>
-                    <ion-icon name="close-circle-outline" class = "closeBtn"></ion-icon>                
-                </span>
-            </div>
-            <ion-icon name="menu-outline" class="menuToggle"></ion-icon>
-            <div class="searchBox">
-                <input type="search" id= "search" placeholder="Find Your Dream Mug! ..." data-search>
-            </div>
+        </nav>
     </header>
-    <div>
 
-    {{{ body }}}
+    <main class="siteMain">
+        {{{ body }}}
+    </main>
 
-    </div>
-    {{!-- <div class = "mug-container" data-mug-cards-container></div>
-    <template data-user-template>
-        <div class="mug">
-            <img src="https://imgs.search.brave.com/QIfbxrGs2D-p3_R1EfnfOuyz9rMgtqJs396WCx360c8/rs:fit:860:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NjFBcld1bi1xdUwu/anBn"
-                alt="image">
-        
-            <div class="mug-info">
-                <h3 class="header" data-header></h3>
-                <span class="price">$price</span>
-            </div>
-        
-            <div class="mug-body">
-                <a href="#" class="username"> Username </a>
-                <p class="mug-desc" data-body></p>
-            </div>
+    <footer class="siteFooter">
+        <div class="skinPicker">
+            <fieldset class="skinSet">
+                <legend class="srOnly">Site color</legend>
+                {{> skin id="forest" name="Forest" swatch="#006241"}}
+                {{> skin id="ice" name="Ice" swatch="#2450e0"}}
+                {{> skin id="tangerine" name="Tangerine" swatch="#c2420a"}}
+                {{> skin id="grape" name="Grape" swatch="#6a35d0"}}
+            </fieldset>
+            <button type="button" class="btn darkToggle" aria-pressed="false">
+                <span class="check" aria-hidden="true"></span>
+                Dark
+            </button>
         </div>
-    </template> --}}
-
-    <!-- icons -->
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-
-    <!-- buttons, navbar, header. -->
-   
-    <script  src="/js/app.js"></script>
-    <script  src="/js/contact.js"></script>
-    
-    <script src="/js/logout.js"></script>
-
+        <p>Not affiliated with or endorsed by Starbucks Corporation.</p>
+    </footer>
 </body>
 
 </html>

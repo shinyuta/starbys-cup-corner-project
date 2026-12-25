@@ -1,39 +1,16 @@
-<br>
-<br>
-<br>
-<br>
-<br>
-<div class = "center">
-        <h1>Sign Up</h1>
-        <form  id="signup-form"> 
-            <div class="text-field-signup">
-                <input type="text" required>
-                <span></span>
-                <label>First Name</label>
-            </div>
-            <div class="text-field-signup">
-                <input type="text" required>
-                <span></span>
-                <label>Last Name</label>
-            </div>
-            <div class="text-field-signup">
-                <input type="text" id="username" required>
-                <span></span>
-                <label>User Name</label>
-            </div>
-            <div class="text-field-signup">
-                <input type="password" id="password" required>
-                <span></span>
-                <label>Password</label>
-            </div>
-            <div class="terms-privacy-div">By clicking the Sign Up button you agree to our <a href='#' class = terms-privacy>Terms and Conditions</a>
-            and <a href='#' class = terms-privacy>Privacy Policy</a>
-            </div>
-            <input type="submit" value="Sign Up">
-            <div class="signup">
-                Already a Member? <a href ="/api/users/login">Login</a>
-            </div>
-        </form>
-    </div>
-
-    <script src="/js/signup.js"></script>
+<div class="formPanel panel">
+    <h1 class="pageTitle">Sign up</h1>
+    <form action="/api/users" data-api>
+        <label class="field">
+            Username
+            <input type="text" name="username" autocomplete="username" autocapitalize="none" maxlength="30" required>
+        </label>
+        <label class="field">
+            Password (8 characters or more)
+            <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <p class="formMessage well" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary">Sign up</button>
+    </form>
+    <p>Already a member? <a class="textLink" href="/login">Log in</a></p>
+</div>

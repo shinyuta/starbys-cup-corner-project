@@ -1,79 +1,52 @@
 const router = require('express').Router();
+const { UniqueConstraintError } = require('sequelize');
 const { User } = require('../../models');
+const asyncHandler = require('../../middleware/asyncHandler');
 
-
-router.post('/', async (req, res) => {
-  try {
-    const userData = await User.create({
-      username: req.body.username,
-      password: req.body.password
-    });
-
-    req.session.save(() => {
-      req.session.logged_in = true;
-      res.status(200).json(userData);
-    });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json(err);
-  }
-});
-
-// Login
-router.get('/login', (req, res) => {
-  res.render('login', {
-      layout: 'main',
-      // logged_in: req.session.logged_in 
+// A fresh session on every login, so an old session id is worth nothing.
+const startSession = (req, res, next, user) =>
+  req.session.regenerate((err) => {
+    if (err) return next(err);
+    req.session.user_id = user.id;
+    req.session.logged_in = true;
+    return req.session.save((saveErr) => (saveErr ? next(saveErr) : res.json({ redirect: '/account' })));
   });
+
+const credentials = (body) => ({
+  username: String(body.username ?? '').trim(),
+  password: String(body.password ?? ''),
 });
 
-router.post('/login', async (req, res) => {
+router.post('/', asyncHandler(async (req, res, next) => {
+  const { username, password } = credentials(req.body);
+  if (!username || username.length > 30) {
+    return res.status(400).json({ message: 'Use a username of 1 to 30 characters.' });
+  }
+  if (password.length < 8) {
+    return res.status(400).json({ message: 'Use at least 8 characters for the password.' });
+  }
+
   try {
-    const userData = await User.findOne({
-      where: {
-        username: req.body.username
-      },
-    });
-
-    if (!userData) {
-      res
-        .status(400)
-        .json({ message: 'Incorrect email or password. Please try again!' });
-      return;
-    }
-
-    const validPassword = await userData.checkPassword(req.body.password);
-
-    if (!validPassword) {
-      res
-        .status(400)
-        .json({ message: 'Incorrect email or password. Please try again!' });
-      return;
-    }
-
-    req.session.save(() => {
-      req.session.user_id = userData.id;
-      req.session.logged_in = true;
-
-      res
-        .status(200)
-        .json({ user: userData, message: 'You are now logged in!' });
-    });
+    return startSession(req, res, next, await User.create({ username, password }));
   } catch (err) {
-    console.log(err);
-    res.status(500).json(err);
+    if (err instanceof UniqueConstraintError) {
+      return res.status(400).json({ message: 'That username is taken.' });
+    }
+    throw err;
   }
-});
+}));
 
-// Logout
-router.post('/logout', (req, res) => {
-  if (req.session.logged_in) {
-    req.session.destroy(() => {
-      res.status(204).end();
-    });
-  } else {
-    res.status(404).end();
+router.post('/login', asyncHandler(async (req, res, next) => {
+  const { username, password } = credentials(req.body);
+  const user = await User.findOne({ where: { username } });
+  if (!user || !(await user.checkPassword(password))) {
+    return res.status(400).json({ message: 'Wrong username or password.' });
   }
+  return startSession(req, res, next, user);
+}));
+
+router.post('/logout', (req, res, next) => {
+  req.session.destroy((err) => (err ? next(err) : res.json({ redirect: '/' })));
 });
 
 module.exports = router;

@@ -1,29 +1,16 @@
-
-    <div class = "center">
-        <h1>Login</h1>
-        <form method="post" id="login-form"> 
-            <div class="text-field">
-                <input type="text" id="username" required>
-                <span></span>
-                <label>Username</label>
-            </div>
-            <div class="text-field">
-                <input type="password" id="password" required>
-                <span></span>
-                <label>Password</label>
-            </div>
-            <div class="forgot">Forgot Password?</div>
-            <input type="submit" value="Login">
-            <div class="signup">
-                Not a Member? <a href ="/api/signupRoute/signup">Signup</a>
-            </div>
-        </form>
-    </div>
-
-    <!-- icons -->
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-    {{!-- referencing app.js in our public file --}}
-    <script src="/js/login.js"></script>
-    <script src='../public/js/app.js'></script>
-    
+<div class="formPanel panel">
+    <h1 class="pageTitle">Log in</h1>
+    <form action="/api/users/login" data-api>
+        <label class="field">
+            Username
+            <input type="text" name="username" autocomplete="username" autocapitalize="none" maxlength="30" required>
+        </label>
+        <label class="field">
+            Password
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <p class="formMessage well" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary">Log in</button>
+    </form>
+    <p>Not a member? <a class="textLink" href="/signup">Sign up</a></p>
+</div>

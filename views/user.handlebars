@@ -1,45 +1,11 @@
-
-    <!-- user card -->
-    <div class="user-container">
-        {{#each users as |User|}}
-        <div class="profile">
-            <ion-icon name="settings-outline" class="settings"></ion-icon>            
-            <ion-icon name="menu-outline" class ="menu"></ion-icon>
-            <img src="../images/profilepicture.png" class="profile-picture">
-            <h3>{{ User.username }}</h3>
-            <p class="user-desc">Selling and Buying Cups!</p>
-            <div class="social-media">
-                <ion-icon name="logo-instagram" class="instagram"></ion-icon>
-                <ion-icon name="logo-facebook" class="facebook"></ion-icon>
-                <ion-icon name="logo-discord" class="discord"></ion-icon>
-            </div>
-            <button type="button" class="followBtn">Follow</button>
-            <div class="profile-bottom">
-                <p><a href="#user-cups">Current Cups!</a></p>
-                 {{!-- <h3>{{ UserCup.cup_id }}</h3> --}}
-                <ion-icon name="arrow-down-outline" class="arrow-down"></ion-icon>
-            </div>
-        </div>
-    </div>
-    {{/each}}
-
-    <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
-
-   
-    <div class = "mug-container" data-mug-cards-container></div>
-    <template data-user-template>
-        <div class="mug">
-            <img src="https://imgs.search.brave.com/QIfbxrGs2D-p3_R1EfnfOuyz9rMgtqJs396WCx360c8/rs:fit:860:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NjFBcld1bi1xdUwu/anBn"
-                alt="image">
-        
-            <div class="mug-info">
-                <h3 class="header" data-header></h3>
-                <span class="price">$price</span>
-            </div>
-        
-            <div class="mug-body">
-                <a href="#" class="username"> Username </a>
-                <p class="mug-desc" data-body></p>
-            </div>
-        </div>
-    </template>
+<div class="pageHead">
+    <h1 class="pageTitle">{{#if isMe}}My cups{{else}}{{username}}'s cups{{/if}}</h1>
+    {{#if isMe}}<a class="btn btn--primary" href="/sell">Sell a cup</a>{{/if}}
+</div>
+{{#if cups.length}}
+<ul class="cupGrid">
+    {{#each cups}}{{> card}}{{/each}}
+</ul>
+{{else}}
+<p>No cups yet.</p>
+{{/if}}

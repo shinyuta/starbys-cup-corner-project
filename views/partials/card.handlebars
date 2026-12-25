@@ -1,0 +1,9 @@
+<li class="cupItem" data-search="{{text}}" {{#if hidden}}hidden{{/if}}>
+    <a class="cupCard frame" href="/cup/{{id}}">
+        <img src="/images/{{filename}}" alt="" width="700" height="700" loading="lazy">
+        <span class="cupName">{{name}}</span>
+        <span class="cupPrice">${{price}}</span>
+        <span class="cupMeta">{{type}}, {{size}} oz</span>
+        {{#if seller}}<span class="cupMeta">Sold by {{seller.username}}</span>{{/if}}
+    </a>
+</li>

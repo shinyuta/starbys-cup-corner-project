@@ -1,52 +1,101 @@
-<p align="center">
-  <img src="https://i.imgur.com/cBCVPBu.png"/>
-</p>
-
 # Starby's Cup Corner
 
-This project was created for project #2 in the u of mn fullstack coding bootcamp (summer-fall 2023).
+A site for buying and selling Starbucks cups with other collectors.
 
-The purpose of this web application is to allow users to create an account, search for Starbucks™ cups that other user's are selling and also allow users to post their own cups.
+This project was created for project #2 in the U of MN fullstack coding bootcamp (summer-fall 2023). It uses Express, Handlebars, Sequelize and MySQL.
 
-We used a variety of technology from HTML-CSS-JS to Express and Handlebars.
+![Home page with a Sell a cup button, a search box and photos of cups for sale](images/home.webp)
 
+## Features
 
+### Search
 
+Filter the cups by name, type or seller as you type.
 
-## ☕️ About Us
+![Searching for pumpkin shows 4 of 25 cups](images/search.webp)
 
-Welcome to Starby’s Cup Corner, the ultimate online destination for Starbucks coffee cup collectors and enthusiasts. Whether you are looking for a rare vintage mug, a limited edition tumbler, or a personalized gift, you will find it here at Starby’s Cup Corner.
+### Cup details
 
-We are a community of passionate Starbucks fans who love to share our stories, tips, and reviews about our favorite coffee cups. We also offer a platform for users to buy and sell their own cups, as well as exchange feedback and advice with other members.
+Each cup has its price, type, size, seller and, for the sample cups, launch date.
 
-Our mission is to connect Starbucks lovers around the world and help them discover new and exciting ways to enjoy their coffee. We believe that every cup has a story, and we want to help you tell yours.
+![Pink pumpkin mug with its photo and details](images/cup.webp)
 
-Join us today and become part of the Starby’s Cup Corner family. You will get access to exclusive deals, discounts, and giveaways, as well as the opportunity to meet other like-minded people who share your passion.
+### Sell a cup
 
-Starby’s Cup Corner is not affiliated with or endorsed by Starbucks Corporation. All trademarks and logos are the property of their respective owners.
+Sign up or log in to post a cup with a photo. You can remove your own cups at any time.
+
+![Form for posting a cup, filled in](images/sell.webp)
+
+![My cups page listing one seller's cups](images/my-cups.webp)
+
+### Colors and dark mode
+
+Four colors and a dark mode, saved in the browser. Dark mode follows your device until you press the Dark button.
+
+![Home page in green, tangerine and blue, and in purple dark mode](images/colors.webp)
+
+### Small screens
+
+![Cups in two columns on a phone](images/mobile.webp)
+
+## Installation
+
+Needs [Node.js](https://nodejs.org) 18 or newer and [MySQL](https://dev.mysql.com/doc/refman/8.4/en/installing.html).
+
+1. Install the packages:
+
+   ```bash
+   npm install
+   ```
+
+2. Create the database. This deletes any existing `starbucksCups_db` first:
+
+   ```bash
+   mysql -u root -p < db/schema.sql
+   ```
+
+3. Copy the settings file, then fill in your MySQL username and password:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Add the sample cups and users. This also resets the tables, so run it again if you have a database from an older version:
+
+   ```bash
+   npm run seed
+   ```
+
+5. Start the site:
+
+   ```bash
+   npm start
+   ```
+
+Then open http://localhost:3001. To log in as a sample user, see [`seeds/userSeedData.js`](seeds/userSeedData.js).
+
+## Settings
+
+| Variable | What it's for |
+|---|---|
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | MySQL login |
+| `DB_HOST`, `DB_PORT` | Only if MySQL isn't at `127.0.0.1:3306` |
+| `JAWSDB_URL` | A full database address, used instead of the `DB_` settings |
+| `SESSION_SECRET` | Signs login sessions. Required when `NODE_ENV` is `production` |
+| `EMAIL_USERNAME`, `PASSWORD_USERNAME` | Gmail address and app password for the contact form. Without them, the form says nothing was sent |
+| `PORT` | Defaults to `3001` |
+
+Uploaded photos are saved in `public/images/uploads`. Hosts that reset their files, such as Heroku, will lose them on restart.
 
 ## Authors
-
-We are a group of 4 learning to code! We created this site as our second project for the U of MN Coding Bootcamp! This page was made by Yuta Kirihara, Alex Lara, Alex Strunk, and Gabriel Valasquez. Check us out on our respective github pages!
 
 - Yuta Kirihara - [@shinyuta](https://github.com/shinyuta)
 - Alex Lara - [@psychorss](https://github.com/PsychoRSS)
 - Alex Strunk - [@astrunk87](https://github.com/astrunk87)
-- Gabe Valasquez - [@gabe-velasquez](https://github.com/Gabe-Velasquez)
-
-## Demo
-
-![Search](https://i.imgur.com/ajUCNZ2.png)
-
-![About Us](https://i.imgur.com/GV4tIsD.png)
-
-![login](https://i.imgur.com/fziEEkB.png)
-
-![signup](https://i.imgur.com/aRMgt6G.png)
-
-![user](https://i.imgur.com/rT2009J.png)
+- Gabe Velasquez - [@gabe-velasquez](https://github.com/Gabe-Velasquez)
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
+[MIT](LICENSE)
 
+Starby's Cup Corner is not affiliated with or endorsed by Starbucks Corporation. All trademarks and logos are the property of their respective owners.

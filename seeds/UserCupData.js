@@ -1,34 +1,15 @@
 const { UserCup } = require("../models");
 
-const UserCupData = [
+// Which cups each user is selling.
+const listings = {
+  1: [1, 4, 5, 6, 10, 13, 16, 19, 22],
+  2: [2, 7, 8, 11, 14, 17, 20, 23],
+  3: [3, 9, 12, 15, 18, 21, 24, 25],
+};
 
-{
-    user_id: 1,
-    cup_id: 5
-},
-{
-
-    user_id:2,
-    cup_id:7
-},
-{
-    user_id:3,
-    cup_id:12
-},
-{
-    user_id:1,
-    cup_id:10
-},
-{
-    user_id:1,
-    cup_id: 4
-},
-{
-    user_id:1,
-    cup_id: 6
-
-}
-]
+const UserCupData = Object.entries(listings).flatMap(([user_id, cups]) =>
+  cups.map((cup_id) => ({ user_id, cup_id }))
+);
 
 const seedUserCup = () => UserCup.bulkCreate(UserCupData);
 

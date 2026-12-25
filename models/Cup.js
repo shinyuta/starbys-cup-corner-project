@@ -23,10 +23,10 @@ Cup.init(
         type: DataTypes.INTEGER,
         allowNull:false,
     },
-    // image: {
-    //     type: DataTypes.BLOB,
-    //     allowNull: true,
-    // },
+    price: {
+      type: DataTypes.DECIMAL(6, 2),
+      allowNull: false,
+    },
     filename: {
       type: DataTypes.STRING,
       allowNull: false,

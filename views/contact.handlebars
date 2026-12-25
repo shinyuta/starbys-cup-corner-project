@@ -1,19 +1,25 @@
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<div style="text-align: center; ">
-<h2>Have a question or suggestion to make the app better? Send us an email!</h2>
-<form class="contact-form">
-    <input type="text" id="name" placeholder="Name"></br>
-    <input type="text" id="email" placeholder="Email"> {{ userData.email }} </br>
-    <input type="text" id="subject" placeholder="Subject"></br>
-    <textarea id="message" placeholder="Message" cols="40" rows="10"></textarea></br>
-    <br>
-    <br>
-    <input type="submit" class="submitButton" value="Send Message">
-</form>
+<div class="formPanel panel">
+    <h1 class="pageTitle">Contact</h1>
+    <form action="/api/emailRoute/contact" data-api>
+        <div class="fieldRow">
+            <label class="field">
+                Name
+                <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label class="field">
+                Email
+                <input type="email" name="email" autocomplete="email" required>
+            </label>
+        </div>
+        <label class="field">
+            Subject
+            <input type="text" name="subject" required>
+        </label>
+        <label class="field">
+            Message
+            <textarea name="message" rows="6" required></textarea>
+        </label>
+        <p class="formMessage well" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary">Send</button>
+    </form>
 </div>
