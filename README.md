@@ -2,7 +2,7 @@
 
 A site for buying and selling Starbucks cups with other collectors.
 
-This project was created for project #2 in the U of MN fullstack coding bootcamp (summer-fall 2023). It uses Express, Handlebars, Sequelize and MySQL.
+We made this for project #2 in the U of MN fullstack coding bootcamp (summer-fall 2023). It uses Express, Handlebars, Sequelize and MySQL.
 
 ![Home page with a Sell a cup button, a search box and photos of cups for sale](images/home.webp)
 
