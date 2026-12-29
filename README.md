@@ -1,8 +1,17 @@
-# Starby's Cup Corner
+<p align="center">
+  <img src="images/banner.svg" alt="Starby's Cup Corner" width="100%">
+</p>
+
+<p align="center">
+  <img src="images/badge-node.svg" alt="Node.js 18 or newer" height="32">
+  <img src="images/badge-express.svg" alt="Express" height="32">
+  <img src="images/badge-mysql.svg" alt="MySQL" height="32">
+  <a href="LICENSE"><img src="images/badge-license.svg" alt="MIT License" height="32"></a>
+</p>
 
 A site for buying and selling Starbucks cups with other collectors.
 
-We made this for project #2 in the U of MN fullstack coding bootcamp (summer-fall 2023). It uses Express, Handlebars, Sequelize and MySQL.
+We made this for project #2 in the U of MN fullstack coding bootcamp (summer-fall 2023).
 
 ![Home page with a Sell a cup button, a search box and photos of cups for sale](images/home.webp)
 
@@ -38,7 +47,7 @@ There are four colors and a dark mode, and your browser remembers what you pick.
 
 ![Cups in two columns on a phone](images/mobile.webp)
 
-## Installation
+## Run it
 
 Needs [Node.js](https://nodejs.org) 18 or newer and [MySQL](https://dev.mysql.com/doc/refman/8.4/en/installing.html).
 
@@ -87,7 +96,11 @@ Then open http://localhost:3001. To log in as a sample user, see [`seeds/userSee
 
 Uploaded photos are saved in `public/images/uploads`. Hosts that reset their files, such as Heroku, will lose them on restart.
 
-## Authors
+## Built with
+
+Node.js, Express, Handlebars, Sequelize and MySQL.
+
+## Credits
 
 - Yuta Kirihara - [@shinyuta](https://github.com/shinyuta)
 - Alex Lara - [@psychorss](https://github.com/PsychoRSS)
